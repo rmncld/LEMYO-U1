@@ -17,6 +17,7 @@ This repository presents the release, screenshots and validation notes. The comp
 - Integrated access to printer controls, job information, file selection and print preferences, using the existing printer connection rather than requiring users to switch to the original device view.
 - Multiple filament selection and sequential load/unload requests, with progress reported from the printer. These use native operations; they do not enable the printer touchscreen's local animations remotely.
 - An optional, experimental plan to unload selected filaments after their last use, tied to the actual tool assignment. It is separate from manual loading/unloading in Device.
+- Colour-paint transfer when repairing or simplifying a mesh. Existing painting is transferred to the changed geometry rather than cleared first; inspect colour boundaries afterwards.
 - A dedicated installer, shortcuts and an uninstaller. Preferences are kept across updates and uninstallation.
 
 Snapmaker Orca already provides 3MF import, multicolour slicing, filament profiles, LAN/cloud connectivity and native machine controls. LEMYO integrates or extends these functions; it does not claim to have invented them. No printer firmware modification is included.
@@ -29,7 +30,7 @@ ZAA changes the Z coordinate along eligible extrusion paths to follow a surface 
 
 The implementation comes from [OrcaSlicer PR #12736](https://github.com/OrcaSlicer/OrcaSlicer/pull/12736), by adob / Matthias Nott and contributors. LEMYO's work is the integration and U1 adaptations, including colour segmentation, preview layer metadata and re-slicing. Original credits and AGPL licensing are retained.
 
-On the TeachingTech undulating block, two exports with the same PLA settings produced **0 extruded moves with changing Z without ZAA**, and **8,672 with ZAA**. Estimated times were 37m04s and 37m30s. This checks exported paths, not a measured improvement in physical print quality.
+An exported G-code comparison on the same curved test model and PLA settings confirms that ZAA changes the extrusion paths in Z. A side-by-side printed comparison of surface finish is still to be completed. Detailed measurements are available on the [ZAA verification page](docs/ZAA.md).
 
 ![Actual ZAA trajectory and nominal planar reference](docs/images/zaa-toolpath-comparison.png)
 
@@ -43,13 +44,21 @@ The installer includes the LEMYO application and retrieves missing official comp
 
 Settings are stored in `%LOCALAPPDATA%/LEMYO-U1/Data`. Updates and uninstall retain that folder. Printer accounts and connections still depend on the official connection service and the user's own credentials.
 
-## Current limits
+## What is experimental?
 
-Filament information depends on what the U1 reports or what the user declares. Selecting a brand in Prepare does not rewrite a spool's RFID or automatically change the printer's screen. Profile matching does not imply support for reading another manufacturer's RFID format.
+**Unloading after a filament's last use is experimental and opt-in.** It follows the assigned toolheads and still needs supervised testing across more materials and printer configurations. Manual load/unload selection in the Device view is a separate function that uses the printer's native procedures.
 
-Toolhead pickups are lifetime machine counters, not a count of colour changes in the current job. Catalogue profiles still require appropriate material, nozzle and flow calibration; they are not certification of every filament and nozzle combination.
+ZAA is integrated and its exported paths have been checked. The remaining check is a controlled comparison of printed surface finish; the exported-path results alone do not prove a particular improvement on every model.
 
-Last-use unloading is experimental and opt-in. Tool reassignment and the physical filament path matter. Physical testing under supervision remains necessary; this repository does not establish that all printer/material combinations have been validated.
+## Filament information and colour preservation
+
+Filament information comes from data reported by the U1 or entered manually. Choosing a profile in Prepare does not rewrite a spool's RFID or automatically change its name on the printer screen. Toolhead pickup counters show the machine's lifetime totals.
+
+Opening MakerWorld 3MF projects and reading their existing colour painting already work in official Snapmaker Orca. LEMYO's addition is transferring that painting when **repair or simplification changes the mesh**. This does not guarantee exact colour boundaries on altered surfaces: review them before slicing, particularly after strong simplification. Transfers that cannot be completed within the implementation's checks are rejected rather than deliberately clearing the original painting.
+
+This is an improvement over the official 2.4.2 repair/simplify paths, not a claim to have invented colour-preserving repair. See the [code comparison](docs/3MF-COLOUR-PRESERVATION.md).
+
+The printer firmware is unchanged. Remote triggering of the touchscreen's loading/unloading animations is not implemented. Filament profiles still require calibration appropriate to the material and nozzle.
 
 ## Sources and acknowledgements
 
