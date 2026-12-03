@@ -1,0 +1,38 @@
+{
+  "sans": {
+    "extrusion_moves": 41045,
+    "xyz_extrusions_with_z_change": 0,
+    "contoured_extrusions": 0,
+    "lowered": 0,
+    "raised": 0,
+    "bytes": 1668378,
+    "contour_blocks": 0,
+    "minimum_z_offset_mm": 0.0,
+    "maximum_z_offset_mm": 0.0,
+    "tools": [
+      "T0"
+    ],
+    "sha256": "cf5e5da7bf2a68616c27d64ab5844907e4f36cbbdb9335894a289d1793ec9758",
+    "estimated_time": [
+      "; estimated printing time (normal mode) = 37m 4s"
+    ]
+  },
+  "avec": {
+    "extrusion_moves": 50711,
+    "xyz_extrusions_with_z_change": 8672,
+    "contoured_extrusions": 15062,
+    "lowered": 7561,
+    "raised": 4715,
+    "bytes": 2046076,
+    "contour_blocks": 1487,
+    "minimum_z_offset_mm": -0.146,
+    "maximum_z_offset_mm": 0.05,
+    "tools": [
+      "T0"
+    ],
+    "sha256": "2636da18a08442b70e1db8e6f52488a495c3c1ac8b5437f6d6e73ec15632a8f6",
+    "estimated_time": [
+      "; estimated printing time (normal mode) = 37m 30s"
+    ]
+  }
+}

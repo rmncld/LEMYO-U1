@@ -1,0 +1,15 @@
+{
+  "native_branding_build": "passed",
+  "web_tests": {
+    "passed": 60,
+    "failed": 0
+  },
+  "installer_payload_tests": {
+    "passed": 2,
+    "failed": 0
+  },
+  "screenshots": 7,
+  "printer_operations_started": false,
+  "publication_performed": false,
+  "zaa_export_measurements": "zaa-undulating-block.json"
+}

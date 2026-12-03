@@ -1,0 +1,6 @@
+Undulating block by TeachingTech
+Original: https://www.printables.com/model/848822-non-planar-3d-printing-test-models
+Downloaded copy: https://www.f3d.vn/en/3d-model/341460-cac-mau-test-in-3d-non-planar
+License: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Uniform scale 60 percent; 60 x 60 x 5.4 mm. Centered and placed on bed.
+Same settings; only zaa_enabled differs. Snapmaker PLA Basic U1 native profile. No print started.
