@@ -17,7 +17,7 @@ This repository presents the release, screenshots and validation notes. The comp
 - Integrated access to printer controls, job information, file selection and print preferences, using the existing printer connection rather than requiring users to switch to the original device view.
 - Multiple filament selection and sequential load/unload requests, with progress reported from the printer. These use native operations; they do not enable the printer touchscreen's local animations remotely.
 - An optional, experimental plan to unload selected filaments after their last use, tied to the actual tool assignment. It is separate from manual loading/unloading in Device.
-- Colour-paint transfer when repairing or simplifying a mesh. Existing painting is transferred to the changed geometry rather than cleared first; inspect colour boundaries afterwards.
+- Colour-paint transfer when repairing a mesh. Existing painting is transferred to the changed geometry rather than cleared first; inspect colour boundaries afterwards.
 - A dedicated installer, shortcuts and an uninstaller. Preferences are kept across updates and uninstallation.
 
 Snapmaker Orca already provides 3MF import, multicolour slicing, filament profiles, LAN/cloud connectivity and native machine controls. LEMYO integrates or extends these functions; it does not claim to have invented them. No printer firmware modification is included.
@@ -54,9 +54,11 @@ ZAA is integrated and its exported paths have been checked. The remaining check 
 
 Filament information comes from data reported by the U1 or entered manually. Choosing a profile in Prepare does not rewrite a spool's RFID or automatically change its name on the printer screen. Toolhead pickup counters show the machine's lifetime totals.
 
-Opening MakerWorld 3MF projects and reading their existing colour painting already work in official Snapmaker Orca. LEMYO's addition is transferring that painting when **repair or simplification changes the mesh**. This does not guarantee exact colour boundaries on altered surfaces: review them before slicing, particularly after strong simplification. Transfers that cannot be completed within the implementation's checks are rejected rather than deliberately clearing the original painting.
+Opening MakerWorld 3MF projects and reading their existing colour painting already work in official Snapmaker Orca. LEMYO's addition is transferring that painting when **repair changes the mesh**. This does not guarantee exact colour boundaries on altered surfaces: review them before slicing. Transfers that cannot be completed within the implementation's checks are rejected rather than deliberately clearing the original painting.
 
-This is an improvement over the official 2.4.2 repair/simplify paths, not a claim to have invented colour-preserving repair. See the [code comparison](docs/3MF-COLOUR-PRESERVATION.md).
+This is an improvement over the official 2.4.2 repair path, not a claim to have invented colour-preserving repair. See the [code comparison](docs/3MF-COLOUR-PRESERVATION.md).
+
+Colour preservation after simplification is not an advertised LEMYO feature; simplification can remove the painting.
 
 The printer firmware is unchanged. Remote triggering of the touchscreen's loading/unloading animations is not implemented. Filament profiles still require calibration appropriate to the material and nozzle.
 
