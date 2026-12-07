@@ -35,6 +35,10 @@ Sur le bloc ondulé de TeachingTech, à réglages PLA identiques : **aucun mouve
 
 Cette figure compare une trajectoire réelle avec sa référence plane nominale ; ce n'est pas une photo de deux impressions. [Détails et résultats](docs/ZAA.md).
 
+## Mise à jour de la bêta actuelle
+
+L’installateur de la bêta 1 contient maintenant la révision Windows **2.4.2.6** : import multi-plateaux corrigé, regroupement séparé par affectation de filament et détection des prochaines mises à jour LEMYO. **Les utilisateurs déjà équipés doivent installer cette première mise à jour manuellement.** Les suivantes pourront être détectées par LEMYO. Aucune bêta 2 n’a été créée. [Instructions de mise à jour](docs/UPDATES.md).
+
 ## Installation et limites
 
 Windows 10/11 64 bits. Installateur : `LEMYO-U1-2.4.2-beta1-Windows-x64-Setup.exe`. Les composants officiels manquants sont récupérés automatiquement ; une connexion Internet peut être nécessaire au premier démarrage. Aucun dossier TEST ni Orca déjà installé n'est requis. L'exécutable n'est pas signé.
