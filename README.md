@@ -36,6 +36,10 @@ An exported G-code comparison on the same curved test model and PLA settings con
 
 The figure shows a real contoured segment against its nominal planar reference, and an offset map. It is not a photograph of two printed results. [Settings, attribution and numerical results](docs/ZAA.md).
 
+## Current refresh and updates
+
+The existing Beta 1 installer now contains Windows build **2.4.2.6**, with corrected multi-plate import, separate arrangement by assigned filament set, and LEMYO update detection. **Existing users must install this refresh once manually; subsequent higher builds can be detected from LEMYO.** [Update instructions](docs/UPDATES.md).
+
 ## Installation
 
 Windows 10/11, x64. Installer: `LEMYO-U1-2.4.2-beta1-Windows-x64-Setup.exe`.
