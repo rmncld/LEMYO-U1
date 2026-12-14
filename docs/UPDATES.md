@@ -1,23 +1,23 @@
 # Updating LEMYO U1
 
-The existing **2.4.2 Beta 1** release was refreshed on 7 December 2026 with Windows build **2.4.2.6**. No Beta 2 release was created.
+Current Windows build: **2.4.2.7**, 14 December 2026. This is revision 7 of **2.4.2 Beta 1**; no Beta 2 was created.
+
+[Download revision 7 and matching application sources](https://github.com/rmncld/LEMYO-U1/releases/tag/v2.4.2-lemyo-beta.1-r7).
 
 ## Existing installations
 
-Download the refreshed `LEMYO-U1-2.4.2-beta1-Windows-x64-Setup.exe` from the [release page](https://github.com/rmncld/LEMYO-U1/releases/tag/v2.4.2-lemyo-beta.1), save your projects, close LEMYO U1 and run Setup over the existing installation. Preferences and profiles remain in `%LOCALAPPDATA%/LEMYO-U1/Data`.
+Save your projects and close LEMYO U1 before running the new Setup over the existing installation. Preferences, profiles, RFID inventory and accounting journal remain in `%LOCALAPPDATA%/LEMYO-U1/Data`.
 
-**This first upgrade must be installed manually.** Earlier builds checked Snapmaker's application update service, so they cannot display a LEMYO update notification retroactively.
+Build 2.4.2.6 and later LEMYO launchers check the LEMYO release feed at startup. **Help / Check for updates** starts the same check manually. A higher Windows build revision prompts before downloading and opening Setup, checks its SHA-256, and preserves preferences. Setup is interactive; it does not silently replace a running slicer. An unavailable feed does not prevent normal startup. Official preset updates are separate.
 
-## Following updates
+**Earlier editions need one manual upgrade.** They checked Snapmaker's feed and cannot receive a LEMYO notification retroactively. Open the LEMYO U1 shortcut (START-LEMYO.exe) for the startup check; directly opening Application/snapmaker-orca.exe bypasses that launcher check.
 
-Build 2.4.2.6 checks the LEMYO release feed at startup. Help / Check for updates checks the same feed manually. A higher Windows build revision prompts the user before downloading and opening Setup. The installer remains interactive; it does not silently replace a running slicer. Download integrity is checked against the feed's SHA-256. An unavailable feed does not prevent normal startup. Official preset updates remain separate.
+## Release integrity
 
-The feed is [updates/windows.json](../updates/windows.json). Only publish a higher revision after its matching installer and corresponding sources have been uploaded and verified. Keep `version`, `url` and `sha256` in sync. The download URL must point to an executable in this repository's GitHub releases. Do not reuse a build revision for different application binaries.
+The feed is [updates/windows.json](../updates/windows.json). It is advanced only after the referenced installer is published. Download URLs are restricted to this repository's GitHub release assets, and the installer must match the published SHA-256.
 
-## Corrections in this refresh
+Revision 7 includes the matching application source ZIP. Dependency source contents are unchanged from the previous release; their existing archive remains linked from the revision 7 release notes and its hash is listed in SHA256SUMS.txt. The Windows executable is unsigned.
 
-- Adapted multi-plate 3MF import accepts valid geometry with no plate assignment, while retaining its size and position until arrangement.
-- Import optimisation groups pieces by their actual assigned filament set, keeps different groups on separate plates, and checks spacing and bed containment. Very small pieces stay on separate plates for inspection. Users can choose to retain the source plate layout instead.
-- LEMYO's application update menu uses the LEMYO feed rather than offering an official installer that would replace the custom edition.
+## Filament accounting after updating
 
-No printing operation is required to install or check an update. Last-use filament unloading remains experimental and opt-in. ZAA credits and upstream licences are unchanged.
+Existing remaining-mass entries are retained. Historical jobs from before initial accounting setup are not charged retroactively to the spools currently installed. Keep LEMYO running for checkpoints; interrupted jobs with missing or uncertain tracking show **Check estimate**. See [filament accounting](FILAMENT-ACCOUNTING.md).
