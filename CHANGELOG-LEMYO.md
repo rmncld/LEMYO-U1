@@ -11,3 +11,13 @@
 - Installer resource copying corrected to retain internal web data and guide assets; existing managed installation folders handled during updates.
 
 No physical-print quality certification is claimed. See the README for limits and the ZAA evidence page for measured export results.
+
+## Revision 7 — 14 December 2026 (Windows 2.4.2.7)
+
+- Dedicated Calibration and Filament Manager tabs after Project.
+- Persistent RFID inventory, editable nominal/remaining mass and recognised-spool indicators.
+- Estimated consumption accounting, including saved per-colour G-code checkpoints for interrupted multicolour jobs.
+- Persistent printer/job identities and applied deductions prevent double charging after restart; incomplete tracking is marked for verification.
+- G-code reads currently need the printer local network, including for a Cloud session, and support files up to 64 MiB. No physical remaining-weight measurement is claimed.
+- Validation: 92 web tests, 44 native cases passed with 11 fixture-dependent skips, and 19 assertions in the two targeted consumption/Tsuki cases. No physical print or calibration was launched.
+- Installer revision 2.4.2.7 preserves preferences, profiles and the accounting journal. Upstream and ZAA credits remain unchanged.
