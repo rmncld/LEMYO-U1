@@ -4,11 +4,22 @@ An independent Windows edition of Snapmaker Orca 2.4.2, with an integrated U1 da
 
 [Français](README.fr.md) · [Screenshots](docs/SCREENSHOTS.md) · [ZAA details and checks](docs/ZAA.md) · [Build and provenance](docs/BUILD-WINDOWS.md)
 
-**Community beta for Windows x64.** [Download the installer and complete corresponding sources](https://github.com/rmncld/LEMYO-U1/releases/tag/v2.4.2-lemyo-beta.1).
+**Community beta for Windows x64.** [Download the installer and complete corresponding sources](https://github.com/rmncld/LEMYO-U1/releases/tag/v2.4.2-lemyo-beta.1-r7).
 
 This repository presents the release, screenshots and validation notes. The complete application and dependency sources are attached to the release as separate archives.
 
 ![LEMYO U1 dashboard](docs/images/u1-dashboard.png)
+
+## Revision 7 — 14 December 2026
+
+Windows build **2.4.2.7** keeps the Beta 1 name. [Download the current installer and matching sources](https://github.com/rmncld/LEMYO-U1/releases/tag/v2.4.2-lemyo-beta.1-r7).
+
+- Dedicated Calibration and Filament Manager tabs after Project.
+- Persistent RFID spool inventory, editable nominal/remaining mass and recognised-spool indicators.
+- Automatic estimated consumption for tracked jobs; interrupted multicolour jobs use saved per-colour G-code checkpoints instead of a uniform progress percentage.
+- A persistent accounting journal avoids charging the same job twice after restarting LEMYO. Uncertain stops, missing associations or incomplete tracking are marked **Check estimate**.
+
+Checkpoint analysis currently needs LEMYO running and access to the printer's local network, including when its connection is Cloud. It analyses explicit G-code extrusion, not a physical weight measurement or a complete measurement of native purge/calibration routines. See [filament accounting](docs/FILAMENT-ACCOUNTING.md) and [update instructions](docs/UPDATES.md).
 
 ## What LEMYO adds
 
