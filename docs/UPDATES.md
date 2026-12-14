@@ -2,7 +2,7 @@
 
 Current Windows build: **2.4.2.7**, 14 December 2026. This is revision 7 of **2.4.2 Beta 1**; no Beta 2 was created.
 
-[Download revision 7 and matching application sources](https://github.com/rmncld/LEMYO-U1/releases/tag/v2.4.2-lemyo-beta.1-r7).
+[Download revision 7 and matching application sources](https://github.com/rmncld/LEMYO-U1/releases/tag/v2.4.2-lemyo-beta.1-r7-installer-fix).
 
 ## Existing installations
 
@@ -21,3 +21,9 @@ Revision 7 includes the matching application source ZIP. Dependency source conte
 ## Filament accounting after updating
 
 Existing remaining-mass entries are retained. Historical jobs from before initial accounting setup are not charged retroactively to the spools currently installed. Keep LEMYO running for checkpoints; interrupted jobs with missing or uncertain tracking show **Check estimate**. See [filament accounting](FILAMENT-ACCOUNTING.md).
+
+## Repeated update offer from an older shortcut
+
+The installer refresh repairs existing LEMYO launcher shortcuts on the desktop and in the Start menu even when creating a new desktop shortcut is unchecked. This was verified with a shortcut targeting 2.4.2.6 and a broken versioned shortcut. Two subsequent Desktop launches opened 2.4.2.7 without another update offer; six saved spool records and their recorded masses were retained. No print was started.
+
+The application version remains **2.4.2.7**. The feed now links the corrected installer and its new SHA-256; a correctly installed 2.4.2.7 user does not need another application update. Older 2.4.2.6 launchers receive the corrected installer. Deliberately launching a separate old portable executable directly can still detect a newer version; use the repaired LEMYO shortcut.
