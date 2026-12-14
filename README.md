@@ -4,15 +4,15 @@ An independent Windows edition of Snapmaker Orca 2.4.2, with an integrated U1 da
 
 [Français](README.fr.md) · [Screenshots](docs/SCREENSHOTS.md) · [ZAA details and checks](docs/ZAA.md) · [Build and provenance](docs/BUILD-WINDOWS.md)
 
-**Community beta for Windows x64.** [Download the installer and complete corresponding sources](https://github.com/rmncld/LEMYO-U1/releases/tag/v2.4.2-lemyo-beta.1-r7).
+**Community beta for Windows x64.** [Download the installer and complete corresponding sources](https://github.com/rmncld/LEMYO-U1/releases/tag/v2.4.2-lemyo-beta.1-r7-installer-fix).
 
-This repository presents the release, screenshots and validation notes. The complete application and dependency sources are attached to the release as separate archives.
+This repository presents the release, screenshots and validation notes. The matching application sources are attached to the current release. Unchanged dependency sources are linked from its release notes.
 
 ![LEMYO U1 dashboard](docs/images/u1-dashboard.png)
 
 ## Revision 7 — 14 December 2026
 
-Windows build **2.4.2.7** keeps the Beta 1 name. [Download the current installer and matching sources](https://github.com/rmncld/LEMYO-U1/releases/tag/v2.4.2-lemyo-beta.1-r7).
+Windows build **2.4.2.7** keeps the Beta 1 name. [Download the current installer and matching sources](https://github.com/rmncld/LEMYO-U1/releases/tag/v2.4.2-lemyo-beta.1-r7-installer-fix).
 
 - Dedicated Calibration and Filament Manager tabs after Project.
 - Persistent RFID spool inventory, editable nominal/remaining mass and recognised-spool indicators.
@@ -49,11 +49,11 @@ The figure shows a real contoured segment against its nominal planar reference, 
 
 ## Current refresh and updates
 
-The existing Beta 1 installer now contains Windows build **2.4.2.6**, with corrected multi-plate import, separate arrangement by assigned filament set, and LEMYO update detection. **Existing users must install this refresh once manually; subsequent higher builds can be detected from LEMYO.** [Update instructions](docs/UPDATES.md).
+The current installer contains Windows build **2.4.2.7** and repairs existing LEMYO desktop and Start menu launcher shortcuts, including when creating a new desktop shortcut is unchecked. The LEMYO update feed was introduced in 2.4.2.6: that build detects 2.4.2.7, while earlier editions need one manual upgrade. The installer refresh keeps application version 2.4.2.7, so correctly installed users are not prompted again. [Update instructions](docs/UPDATES.md).
 
 ## Installation
 
-Windows 10/11, x64. Installer: `LEMYO-U1-2.4.2-beta1-Windows-x64-Setup.exe`.
+Windows 10/11, x64. Installer: `LEMYO-U1-2.4.2-beta1-r7-Windows-x64-Setup-shortcut-fix.exe`.
 
 The installer includes the LEMYO application and retrieves missing official components automatically. Internet access may be required on first launch. A separate TEST checkout or existing Orca installation is not required. The executable is currently unsigned.
 
