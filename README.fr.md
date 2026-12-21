@@ -4,11 +4,19 @@ Une édition Windows indépendante de Snapmaker Orca 2.4.2, avec une vue U1 int�
 
 [English](README.md) · [Captures](docs/SCREENSHOTS.md) · [ZAA : fonctionnement et vérifications](docs/ZAA.md)
 
-**Bêta communautaire pour Windows 64 bits.** [Télécharger l’installateur et les sources complètes](https://github.com/rmncld/LEMYO-U1/releases/tag/v2.4.2-lemyo-beta.1).
+**Bêta communautaire pour Windows 64 bits.** [Télécharger l’installateur et les sources complètes](https://github.com/rmncld/LEMYO-U1/releases/tag/v2.4.2-lemyo-beta.1-r8).
 
-Ce dépôt regroupe la présentation, les captures et les vérifications. Les sources complètes de l’application et des dépendances sont jointes à la release dans deux archives séparées.
+Ce dépôt regroupe la présentation, les captures et les vérifications. Les sources correspondantes de l’application sont jointes à la release. L’archive inchangée des dépendances est liée dans ses notes.
 
 ![Vue LEMYO U1](docs/images/u1-dashboard.png)
+
+## Révision 8 — 2.4.2.8
+
+Le Color Mixing permet de modifier les pourcentages de deux ou trois filaments et propose davantage de mélanges compatibles. L’aperçu Filament affiche leur teinte estimée ; la vue Outil conserve les couleurs réelles des composants.
+
+Le G-code exporté a été contrôlé : les filaments virtuels sont remplacés par les vrais changements d’outil aux hauteurs prévues. Sur quelques couches seulement, les proportions sont arrondies : quatre couches ne peuvent pas représenter exactement 20/60/20. [Contrôles, capture et séquences exportées](docs/COLOR-MIXING.md).
+
+Les onglets Calibration et Gestionnaire de filaments, l’inventaire RFID conservé et les estimations de consommation de la révision 7 restent inclus.
 
 ## Les ajouts
 
@@ -37,11 +45,11 @@ Cette figure compare une trajectoire réelle avec sa référence plane nominale 
 
 ## Mise à jour de la bêta actuelle
 
-L’installateur de la bêta 1 contient maintenant la révision Windows **2.4.2.6** : import multi-plateaux corrigé, regroupement séparé par affectation de filament et détection des prochaines mises à jour LEMYO. **Les utilisateurs déjà équipés doivent installer cette première mise à jour manuellement.** Les suivantes pourront être détectées par LEMYO. Aucune bêta 2 n’a été créée. [Instructions de mise à jour](docs/UPDATES.md).
+L’installateur de la bêta 1 contient la révision Windows **2.4.2.8**. Les lanceurs LEMYO 2.4.2.6 et suivants détectent cette mise à jour ; les versions plus anciennes nécessitent une première installation manuelle. Les préférences, l’inventaire et les estimations sont conservés. La réparation des raccourcis est incluse. Aucune bêta 2 n’a été créée. [Instructions de mise à jour](docs/UPDATES.md).
 
 ## Installation et limites
 
-Windows 10/11 64 bits. Installateur : `LEMYO-U1-2.4.2-beta1-Windows-x64-Setup.exe`. Les composants officiels manquants sont récupérés automatiquement ; une connexion Internet peut être nécessaire au premier démarrage. Aucun dossier TEST ni Orca déjà installé n'est requis. L'exécutable n'est pas signé.
+Windows 10/11 64 bits. Installateur : `LEMYO-U1-2.4.2-beta1-r8-Windows-x64-Setup.exe`. Les composants officiels manquants sont récupérés automatiquement ; une connexion Internet peut être nécessaire au premier démarrage. Aucun dossier TEST ni Orca déjà installé n'est requis. L'exécutable n'est pas signé.
 
 Les préférences sont conservées dans `%LOCALAPPDATA%/LEMYO-U1/Data`. La connexion utilise le service officiel et les identifiants de chaque utilisateur.
 
